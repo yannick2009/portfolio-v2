@@ -6,7 +6,7 @@ authors: ["Yannick Kouakou"]
 tags: ["frontend", "javascript", "web development"]
 cover: "../../assets/img/from-react-to-solid/cover.png"
 coverAlt: "From ReactJS to SolidJS"
-ready: false
+ready: true
 sources:
   - name: "SolidJS — Official documentation"
     url: "https://docs.solidjs.com/"

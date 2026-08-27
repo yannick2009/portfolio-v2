@@ -6,7 +6,7 @@ authors: ["Yannick Kouakou"]
 tags: ["tailwind css", "css", "frontend", "web development"]
 cover: "../../assets/img/why-i-hated-tailwind-css/cover.jpeg"
 coverAlt: "I used to hate Tailwind CSS"
-ready: true
+ready: false
 sources:
   - name: "Tailwind CSS - Official documentation"
     url: "https://tailwindcss.com/docs"
