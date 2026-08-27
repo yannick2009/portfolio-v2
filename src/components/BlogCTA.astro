@@ -1,0 +1,53 @@
+<section class="blog-cta">
+  <p>Want to read more?</p>
+  <a href="/blog" class="cta-button">
+    Visit the blog <span aria-hidden="true">&rarr;</span>
+  </a>
+</section>
+
+<style>
+  .blog-cta {
+    max-width: fit-content;
+    margin: 3rem auto;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .blog-cta p {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 200;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .blog-cta .cta-button {
+    color: white;
+    background-color: black;
+    padding: 0.7rem 1.4rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition:
+      transform 0.2s ease,
+      background-color 0.3s ease;
+  }
+
+  .blog-cta .cta-button:hover {
+    transform: translateX(3px);
+  }
+
+  .blog-cta .cta-button span {
+    transition: transform 0.2s ease;
+  }
+
+  .blog-cta .cta-button:hover span {
+    transform: translateX(3px);
+  }
+</style>

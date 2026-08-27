@@ -1,0 +1,43 @@
+---
+import { SITE_DESCRIPTION } from "../consts";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Not found — Yannick Kouakou" description={SITE_DESCRIPTION} noindex>
+  <section class="not-found">
+    <h1>Not found</h1>
+    <p>This page does not exist (or does not exist yet).</p>
+    <a href="/blog" class="back-link">&larr; back to blog</a>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 6rem 1.5rem;
+    text-align: center;
+  }
+
+  .not-found h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .not-found p {
+    color: #666;
+  }
+
+  .not-found .back-link {
+    display: inline-block;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .not-found .back-link:hover {
+    color: #000;
+  }
+</style>

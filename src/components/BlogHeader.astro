@@ -1,0 +1,59 @@
+---
+import { AUTHOR } from "../consts";
+---
+
+<header class="blog-header">
+  <h1><strong>writing.</strong></h1>
+  <h2>
+    i share <span>interesting things</span> i come across, and a bit of <span
+      >open-source</span
+    > along the way.
+  </h2>
+  <p class="signature">&mdash; {AUTHOR}</p>
+</header>
+
+<style>
+  .blog-header {
+    max-width: 640px;
+    margin: auto;
+    padding: 4rem 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .blog-header > * {
+    margin: 0.6rem 0;
+  }
+
+  .blog-header h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 100;
+    line-height: 1;
+  }
+
+  .blog-header h1 strong {
+    font-weight: 700;
+  }
+
+  .blog-header h2 {
+    font-weight: 200;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    line-height: 1.5;
+    color: #444;
+  }
+
+  .blog-header h2 span {
+    font-weight: 500;
+    color: #000;
+  }
+
+  .blog-header .signature {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #666;
+    font-style: italic;
+  }
+</style>

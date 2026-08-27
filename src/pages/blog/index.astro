@@ -1,0 +1,151 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import placeholder from "../../assets/img/article-placeholder.webp";
+import BlogHeader from "../../components/BlogHeader.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
+import { BLOG_DESCRIPTION, BLOG_TITLE } from "../../consts";
+import Base from "../../layouts/Base.astro";
+
+// Only `ready` articles are listed, exactly like the v1 `listArticles()` helper.
+const posts = (await getCollection("blog", ({ data }) => data.ready)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+// The listing's own social card: the newest article's cover, falling back to
+// the site-wide og.png when there is nothing to show yet.
+const newestCover = posts[0]?.data.cover;
+---
+
+<Base
+  title={BLOG_TITLE}
+  description={BLOG_DESCRIPTION}
+  image={newestCover}
+  imageAlt={newestCover
+    ? `${posts[0].data.title} — Yannick Kouakou`
+    : undefined}>
+  <BlogHeader />
+  <section class="article-list">
+    {
+      posts.length > 0 ? (
+        <ul>
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}/`} class="article-link">
+                <Image
+                  class="cover"
+                  src={post.data.cover ?? placeholder}
+                  alt=""
+                  width={120}
+                  height={120}
+                  loading="lazy"
+                />
+                <div class="article-text">
+                  <h2>{post.data.title}</h2>
+                  <div class="meta">
+                    <FormattedDate date={post.data.date} />
+                    {post.data.tags.length > 0 && (
+                      <>
+                        <span class="dot">·</span>
+                        <span class="tags">
+                          {post.data.tags.map((tag) => (
+                            <span class="tag">{tag}</span>
+                          ))}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty">No articles yet. Come back soon.</p>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .article-list {
+    max-width: 640px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+  }
+
+  .article-list ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .article-list .article-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .article-list .article-link:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+    transform: translateX(4px);
+  }
+
+  .article-list .cover {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .article-list .article-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .article-list h2 {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .article-list .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 300;
+    flex-wrap: wrap;
+  }
+
+  .article-list .tags {
+    display: inline-flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .article-list .tag {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    font-size: 0.75rem;
+  }
+
+  .article-list .empty {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+  }
+</style>

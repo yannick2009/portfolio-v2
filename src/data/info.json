@@ -1,0 +1,47 @@
+{
+  "header": {
+    "name": {
+      "first": "Yannick",
+      "last": "Kouakou"
+    },
+    "title": "Software Engineer",
+    "company": "Mobeta",
+    "info": {
+      "email": "yannickkouakou13@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/yannick-k-946970200/",
+      "github": "https://github.com/yannick2009"
+    }
+  },
+
+  "content": {
+    "paragraphs": {
+      "before": [
+        "I'm passionate about computers since the age of seven! (shoutout to my dad for getting us our first desktop PC. He thought I’d use it to play games… Plot twist: I built a career instead 😂.)",
+        "Originally from Côte d’Ivoire, I earned a Bachelor’s degree in Computer Science in 2023, then moved to France to pursue further studies. In 2025, I completed a Master of Science in Software Architecture.",
+        "On the experience side, I have over 7 years of personal development (yes, debugging all night for fun does count, right? 👀) and 3 years of professional experience in the industry. I care deeply about best practices, clean code, performance optimization — and yes, I talk a lot in teams... but always to push things forward."
+      ],
+      "after": [
+        "My preferred language is Go for its speed and simplicity, but I also work with Rust, TypeScript/JavaScript, Python, and recently Nix, which is challenging yet unmatched for reproducibility. It truly represents the future!",
+        "Outside of code, I’m passionate about football (pretty good on the field, but my career was cut short...torn ACL, sadly 😅), photography, filmmaking, and Greek mythology."
+      ]
+    },
+    "projects": [
+      {
+        "name": "Critik-V",
+        "description": "Critik-V is a collaborative and anonymous platform where experts and community members review, evaluate, and advise on resumes to maximize your chances of landing the ideal job. It also offers personalized guidance on market trends and interview success.",
+        "link": "https://github.com/Critik-V"
+      },
+
+      {
+        "name": "Pman",
+        "description": "pman is a command-line tool to keep track of all your side projects. It allows you to create, update, and delete projects, as well as view your project history.",
+        "link": "https://github.com/dhotrey/pman"
+      },
+      {
+        "name": "Go-Typer",
+        "description": "Go Typer is a typing practice application built with Go. It provides a simple and effective way to improve your typing skills in your terminal.",
+        "link": "https://github.com/prime-run/go-typer"
+      }
+    ]
+  }
+}

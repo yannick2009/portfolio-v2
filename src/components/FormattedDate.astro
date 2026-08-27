@@ -1,0 +1,11 @@
+---
+interface Props {
+  date: Date;
+}
+
+const { date } = Astro.props;
+// The v1 site displayed plain ISO dates (YYYY-MM-DD); keep that format.
+const iso = date.toISOString().slice(0, 10);
+---
+
+<time datetime={iso}>{iso}</time>

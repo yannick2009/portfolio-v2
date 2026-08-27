@@ -1,0 +1,77 @@
+---
+import info from "../data/info.json";
+
+const { paragraphs, projects } = info.content;
+---
+
+<div class="content">
+  {paragraphs.before.map((paragraph) => <p>{paragraph}</p>)}
+  <p>
+    I’m also building my own SaaS product, <a
+      href="https://intrivio.cv"
+      target="_blank"
+      rel="noopener noreferrer">Intrivio</a
+    > — a platform that helps users generate professional CVs and cover letters from
+    a library of 100+ templates, all powered by Typst for high-quality, ATS-optimized
+    output. It reflects my interest in developer tools, automation, and creating real-world
+    impact through software.
+  </p>
+  <p>
+    I’m a big fan of collaboration, which naturally led me to become an
+    open-source contributor. Working with developers from all over the world
+    helps me grow, share, and give back to the tech community. Some projects
+    I’ve contributed to include:
+  </p>
+  <ul>
+    {
+      projects.map((project) => (
+        <li>
+          +{" "}
+          <a href={project.link} target="_blank" rel="noopener noreferrer">
+            {project.name}
+          </a>
+          : <span>{project.description}</span>
+        </li>
+      ))
+    }
+  </ul>
+  {paragraphs.after.map((paragraph) => <p>{paragraph}</p>)}
+  <div class="resume">
+    <p>Congrats, you know a bit about me now 😉.</p>
+  </div>
+</div>
+
+<style>
+  .content {
+    max-width: 700px;
+    margin: 1rem auto;
+    padding: 0 2rem;
+    line-height: 1.7;
+    font-size: clamp(0.8rem, 1vw, 0.9rem);
+  }
+
+  .content p {
+    margin-bottom: 0.5rem;
+    text-align: justify;
+  }
+
+  .content ul {
+    margin-left: 2rem;
+    list-style: none;
+  }
+
+  .content ul li {
+    margin-bottom: 0.5rem;
+  }
+
+  .content .resume {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .content .resume p {
+    text-align: center;
+  }
+</style>

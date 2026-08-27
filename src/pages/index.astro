@@ -1,0 +1,13 @@
+---
+import BlogCTA from "../components/BlogCTA.astro";
+import Content from "../components/Content.astro";
+import Header from "../components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <Header />
+  <Content />
+  <BlogCTA />
+</Base>
