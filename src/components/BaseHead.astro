@@ -11,6 +11,8 @@ import {
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
   SITE_TITLE,
+  TWITTER_CREATOR,
+  TWITTER_SITE,
 } from "../consts";
 
 interface Props {
@@ -66,6 +68,24 @@ const ogImageSrc =
       ).src;
 
 const ogImageURL = new URL(ogImageSrc, Astro.site);
+
+// Scrapers that pre-allocate the card (LinkedIn, older Facebook) use this to
+// avoid sniffing the file. Imported images always come out of getImage as JPEG;
+// only the /public fallbacks keep their original extension.
+const MIME_BY_EXTENSION: Record<string, string> = {
+  avif: "image/avif",
+  gif: "image/gif",
+  jpeg: "image/jpeg",
+  jpg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+};
+const ogImageType =
+  typeof image === "string"
+    ? (MIME_BY_EXTENSION[
+        ogImageURL.pathname.split(".").pop()?.toLowerCase() ?? ""
+      ] ?? "image/png")
+    : "image/jpeg";
 ---
 
 <!-- Global Metadata -->
@@ -99,6 +119,7 @@ const ogImageURL = new URL(ogImageSrc, Astro.site);
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageURL} />
+<meta property="og:image:type" content={ogImageType} />
 <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
 <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
 <meta property="og:image:alt" content={imageAlt} />
@@ -131,6 +152,10 @@ const ogImageURL = new URL(ogImageSrc, Astro.site);
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
+{TWITTER_SITE !== "" && <meta name="twitter:site" content={TWITTER_SITE} />}
+{TWITTER_CREATOR !== "" && (
+  <meta name="twitter:creator" content={TWITTER_CREATOR} />
+)}
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageURL} />

@@ -20,3 +20,8 @@ export const DEFAULT_OG_IMAGE_ALT = "Yannick Kouakou — Software Engineer";
 // Open Graph images are rendered at the size social platforms expect.
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
+
+// X/Twitter attribution shown under the card title, `@handle` form. Leave empty
+// and BaseHead simply omits the tags — the card itself renders either way.
+export const TWITTER_SITE: string = "";
+export const TWITTER_CREATOR: string = TWITTER_SITE;
