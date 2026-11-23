@@ -1,6 +1,6 @@
 ---
 title: "Why I switched from ReactJS to SolidJS"
-description: "Why I left React behind for SolidJS: fine-grained reactivity, no virtual DOM, no re-render traps — and what that actually changes day to day."
+description: "Why I left React behind for SolidJS: fine-grained reactivity, no virtual DOM, no re-render traps, and what that actually changes day to day."
 date: 2026-05-27
 authors: ["Yannick Kouakou"]
 tags: ["frontend", "javascript", "web development"]
@@ -8,15 +8,15 @@ cover: "../../assets/img/from-react-to-solid/cover.png"
 coverAlt: "From ReactJS to SolidJS"
 ready: true
 sources:
-  - name: "SolidJS — Official documentation"
+  - name: "SolidJS - Official documentation"
     url: "https://docs.solidjs.com/"
-  - name: "SolidStart — Official documentation"
+  - name: "SolidStart - Official documentation"
     url: "https://docs.solidjs.com/solid-start"
   - name: "I benchmarked Signals vs Virtual DOM, here's what I found"
     url: "https://medium.com/@mykhailo.hanol/i-benchmarked-signals-vs-virtual-dom-heres-what-i-found-fbf1c9cf84c4"
-  - name: "CVE-2026-23870 — React Server Components security advisory"
+  - name: "CVE-2026-23870 - React Server Components security advisory"
     url: "https://github.com/facebook/react/security/advisories/GHSA-rv78-f8rc-xrxh"
-  - name: "SolidJS in 100 Seconds — Fireship (YouTube)"
+  - name: "SolidJS in 100 Seconds - Fireship (YouTube)"
     url: "https://youtu.be/hw3Bx5vxKl0"
 ---
 
@@ -54,11 +54,11 @@ function Parent() {
 }
 ```
 
-Here, every click on the button re-renders `Parent`, recreates the `handleClick` function, and therefore triggers a useless re-render of `Child` — even though nothing about it changed. To avoid this, you have to wrap `handleClick` in a `useCallback`, memoize computed values with `useMemo`, and wrap `Child` in `React.memo`. Three "tricks" just for this trivial case.
+Here, every click on the button re-renders `Parent`, recreates the `handleClick` function, and therefore triggers a useless re-render of `Child`, even though nothing about it changed. To avoid this, you have to wrap `handleClick` in a `useCallback`, memoize computed values with `useMemo`, and wrap `Child` in `React.memo`. Three "tricks" just for this trivial case.
 
-That's precisely what bothered me: these optimizations don't fix a real business problem, they compensate for React's rendering model itself. I found it counter-intuitive and hard to master, especially for a beginner — and I was not an expert at the time (nor really today, to be honest).
+That's precisely what bothered me: these optimizations don't fix a real business problem, they compensate for React's rendering model itself. I found it counter-intuitive and hard to master, especially for a beginner, and I was not an expert at the time (nor really today, to be honest).
 
-React kept evolving, though, and we even got a rebranding of the documentation and the official homepage, which is a good thing in itself. But what surprised me was that this new documentation now explicitly recommended reaching for solutions like NextJS, React Router or RemixJS to start a project. And personally, I really didn't want to fall into that over-engineering for projects that didn't need it — and so far, I never have.
+React kept evolving, though, and we even got a rebranding of the documentation and the official homepage, which is a good thing in itself. But what surprised me was that this new documentation now explicitly recommended reaching for solutions like NextJS, React Router or RemixJS to start a project. And personally, I really didn't want to fall into that over-engineering for projects that didn't need it, and so far, I never have.
 
 <figure>
   <img src="/img/from-react-to-solid/mention.png" alt="React documentation mentioning NextJS, React Router and RemixJS" />
@@ -69,7 +69,7 @@ It also came with a strong push toward the concept of SSR (Server-Side Rendering
 
 In parallel, I was well aware that other frameworks existed that were more performant, more modern, and that kept the JSX syntax I already enjoyed with React. That pushed me to look into them more seriously, rather than staying stuck on a stack that was starting to weigh on me.
 
-Finally, the security vulnerabilities discovered recently in the React ecosystem only confirmed that my decision to switch was the right one. I'm thinking in particular of [CVE-2026-23870](https://github.com/facebook/react/security/advisories/GHSA-rv78-f8rc-xrxh), which affected the React Server Components used by NextJS — exactly the kind of extra complexity I was trying to avoid in the first place. In short, I don't regret my choice at all.
+Finally, the security vulnerabilities discovered recently in the React ecosystem only confirmed that my decision to switch was the right one. I'm thinking in particular of [CVE-2026-23870](https://github.com/facebook/react/security/advisories/GHSA-rv78-f8rc-xrxh), which affected the React Server Components used by NextJS, exactly the kind of extra complexity I was trying to avoid in the first place. In short, I don't regret my choice at all.
 
 # Discovering SolidJS: a different mental model
 
@@ -173,7 +173,7 @@ What I still miss with ReactJS today is mostly the richness of its ecosystem and
 
 My move from ReactJS to SolidJS was driven by a search for simplicity, performance and a more enjoyable development experience. React remains an excellent framework, backed by a massive community, but SolidJS simply fits my way of working better: performance by default, without the memoization ceremony, and a JSX syntax that makes the transition almost painless.
 
-If you're curious or in a similar situation, I strongly encourage you to give it a try — the choice between the two will always depend on your needs and preferences. And if you need a full-stack framework in the spirit of NextJS, know that there's an equivalent on the Solid side: [SolidStart](https://docs.solidjs.com/solid-start), which offers routing, server rendering and more while keeping the lightness that makes Solid so strong.
+If you're curious or in a similar situation, I strongly encourage you to give it a try. The choice between the two will always depend on your needs and preferences. And if you need a full-stack framework in the spirit of NextJS, know that there's an equivalent on the Solid side: [SolidStart](https://docs.solidjs.com/solid-start), which offers routing, server rendering and more while keeping the lightness that makes Solid so strong.
 
 And if you'd like a quick and fun overview of what SolidJS is, I'll leave you with the excellent "SolidJS in 100 Seconds" video by Fireship:
 
@@ -181,11 +181,11 @@ And if you'd like a quick and fun overview of what SolidJS is, I'll leave you wi
   <div class="video-embed">
     <iframe
       src="https://www.youtube.com/embed/hw3Bx5vxKl0"
-      title="SolidJS in 100 Seconds — Fireship"
+      title="SolidJS in 100 Seconds - Fireship"
       frameborder="0"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen></iframe>
   </div>
-  <figcaption>SolidJS in 100 Seconds — Fireship (YouTube).</figcaption>
+  <figcaption>SolidJS in 100 Seconds - Fireship (YouTube).</figcaption>
 </figure>

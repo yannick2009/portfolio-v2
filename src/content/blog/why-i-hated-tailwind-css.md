@@ -1,6 +1,6 @@
 ---
 title: "I used to hate Tailwind CSS. Here’s what changed my mind"
-description: "I spent years arguing against utility classes. Here is what made me change my mind about Tailwind CSS — and where I still think it hurts."
+description: "I spent years arguing against utility classes. Here is what made me change my mind about Tailwind CSS, and where I still think it hurts."
 date: 2026-08-27
 authors: ["Yannick Kouakou"]
 tags: ["tailwind css", "css", "frontend", "web development"]
