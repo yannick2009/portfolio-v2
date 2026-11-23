@@ -18,7 +18,7 @@
       "before": [
         "I'm passionate about computers since the age of seven! (shoutout to my dad for getting us our first desktop PC. He thought I’d use it to play games… Plot twist: I built a career instead 😂.)",
         "Originally from Côte d’Ivoire, I earned a Bachelor’s degree in Computer Science in 2023, then moved to France to pursue further studies. In 2025, I completed a Master of Science in Software Architecture.",
-        "On the experience side, I have over 7 years of personal development (yes, debugging all night for fun does count, right? 👀) and 3 years of professional experience in the industry. I care deeply about best practices, clean code, performance optimization — and yes, I talk a lot in teams... but always to push things forward."
+        "On the experience side, I have over 7 years of personal development (yes, debugging all night for fun does count, right? 👀) and 3 years of professional experience in the industry. I care deeply about best practices, clean code, performance optimization, and yes, I talk a lot in teams... but always to push things forward."
       ],
       "after": [
         "My preferred language is Go for its speed and simplicity, but I also work with Rust, TypeScript/JavaScript, Python, and recently Nix, which is challenging yet unmatched for reproducibility. It truly represents the future!",
@@ -26,6 +26,11 @@
       ]
     },
     "projects": [
+      {
+        "name": "Yily",
+        "description": "Yily is a lightweight, open-source secret manager that gives you the power of HashiCorp Vault without the complexity. Built in Go with a SolidJS interface and SQLite under the hood, it deploys as a single binary or Docker container and lets you securely store API keys, passwords, and tokens, with official Go, TypeScript, and Python SDKs.",
+        "link": "https://yily.dev"
+      },
       {
         "name": "Critik-V",
         "description": "Critik-V is a collaborative and anonymous platform where experts and community members review, evaluate, and advise on resumes to maximize your chances of landing the ideal job. It also offers personalized guidance on market trends and interview success.",
